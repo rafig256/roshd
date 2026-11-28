@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'رویدادها')
-@section('meta_description', 'رویدادها، کارگاه‌ها و نشست‌های تخصصی مرکز نوآوری شهری')
+@section('meta_description', 'رویدادها، کارگاه‌ها و نشست‌های تخصصی مرکز رشد')
 
 @section('content')
 @php
@@ -42,7 +42,7 @@
         <span class="text-sm font-bold text-fuchsia-600">برنامه‌های مرکز</span>
         <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">رویدادها</h1>
         <p class="mt-4 max-w-2xl mx-auto text-slate-600 leading-8">
-            در رویدادهای تخصصی مرکز نوآوری شهری شرکت کنید، یاد بگیرید و شبکه‌ی ارتباطی خود را بسازید.
+            در رویدادهای تخصصی مرکز رشد شرکت کنید، یاد بگیرید و شبکه‌ی ارتباطی خود را بسازید.
         </p>
 
         {{-- Search --}}

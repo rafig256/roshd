@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'اخبار مرکز')
-@section('meta_description', 'آخرین اخبار و اطلاعیه‌های مرکز نوآوری شهری')
+@section('meta_description', 'آخرین اخبار و اطلاعیه‌های مرکز رشد')
 
 @section('content')
 @php
@@ -18,7 +18,7 @@
         <span class="text-sm font-bold text-indigo-600">تازه‌ترین‌ها</span>
         <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">اخبار مرکز</h1>
         <p class="mt-4 max-w-2xl mx-auto text-slate-600 leading-8">
-            از آخرین رویدادها، اطلاعیه‌ها و دستاوردهای مرکز نوآوری شهری باخبر شوید.
+            از آخرین رویدادها، اطلاعیه‌ها و دستاوردهای مرکز رشد باخبر شوید.
         </p>
 
         {{-- Search form --}}

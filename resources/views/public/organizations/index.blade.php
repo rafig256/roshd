@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'واحدهای فناور')
-@section('meta_description', 'فهرست تیم‌ها و واحدهای فناور مرکز نوآوری شهری')
+@section('meta_description', 'فهرست تیم‌ها و واحدهای فناور مرکز رشد')
 
 @section('content')
 @php
@@ -18,7 +18,7 @@
         <span class="text-sm font-bold text-indigo-600">جامعه‌ی نوآوران</span>
         <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">واحدهای فناور</h1>
         <p class="mt-4 max-w-2xl mx-auto text-slate-600 leading-8">
-            با تیم‌ها و استارتاپ‌های فعال در مرکز نوآوری شهری آشنا شوید.
+            با تیم‌ها و استارتاپ‌های فعال در مرکز رشد آشنا شوید.
         </p>
 
         {{-- Search form --}}

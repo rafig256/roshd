@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\CompanyRequestController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\Admin\NewsCategoryController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\EventCategoryController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\HomeController;
@@ -179,6 +180,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('news', NewsController::class);
 
         // مدیریت رویدادها
+        Route::resource('event-categories', EventCategoryController::class);
+
         Route::resource('events', EventController::class);
         Route::get('/events/{event}/registrations', [App\Http\Controllers\Admin\EventController::class, 'registrations'])->name('events.registrations');
 

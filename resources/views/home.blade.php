@@ -37,7 +37,7 @@
         </h1>
 
         <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg leading-8 text-slate-600">
-            مرکز نوآوری شهری، خانه‌ی استارتاپ‌ها و کارآفرینان است؛ با منتورینگ تخصصی، فضای کاری مشترک
+            مرکز رشد خانه‌ی استارتاپ‌ها و کارآفرینان است؛ با منتورینگ تخصصی، فضای کاری مشترک
             و اتصال به شبکه‌ی سرمایه‌گذاران، مسیر رشد کسب‌وکار شما را کوتاه‌تر می‌کنیم.
         </p>
 
@@ -101,7 +101,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-2xl mx-auto">
-            <span class="text-sm font-bold text-indigo-600">چرا مرکز نوآوری شهری؟</span>
+            <span class="text-sm font-bold text-indigo-600">چرا مرکز رشد؟</span>
             <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">هر آنچه برای رشد استارتاپ‌تان نیاز دارید</h2>
             <p class="mt-4 text-slate-600 leading-8">
                 از اولین ایده تا جذب سرمایه، در تمام مراحل کنار شما هستیم.
@@ -406,7 +406,7 @@
                     آماده‌اید قدم اول را بردارید؟
                 </h2>
                 <p class="mt-5 max-w-xl mx-auto text-base sm:text-lg leading-8 text-indigo-100">
-                    همین امروز ثبت‌نام کنید و به جامعه‌ی نوآوران و کارآفرینان مرکز نوآوری شهری بپیوندید.
+                    همین امروز ثبت‌نام کنید و به جامعه‌ی نوآوران و کارآفرینان مرکز رشد بپیوندید.
                 </p>
                 <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
                     <a href="/register"

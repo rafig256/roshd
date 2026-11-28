@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'خانه') | مرکز نوآوری شهری</title>
-    <meta name="description" content="@yield('meta_description', 'مرکز نوآوری شهری؛ شتاب‌دهنده ایده‌ها و حامی کسب‌وکارهای نوپا و کارآفرینان')">
+    <title>@yield('title', 'خانه') | {{$site_settings['site_name']}}</title>
+    <meta name="description" content="@yield('meta_description', 'مرکز رشد؛ شتاب‌دهنده ایده‌ها و حامی کسب‌وکارهای نوپا و کارآفرینان')">
     <link rel="icon" href="{{ asset('fav.ico') }}" type="image/x-icon">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@
                         <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
                     </svg>
                 </span>
-                <span class="text-lg font-extrabold text-slate-900">مرکز نوآوری شهری</span>
+                <span class="text-lg font-extrabold text-slate-900">{{$site_settings['site_name']}}</span>
             </a>
 
             {{-- Center: desktop menu --}}
@@ -226,10 +226,10 @@
                             <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
                         </svg>
                     </span>
-                    <span class="text-lg font-extrabold text-white">مرکز نوآوری شهری</span>
+                    <span class="text-lg font-extrabold text-white">مرکز رشد</span>
                 </a>
                 <p class="mt-4 text-sm leading-7 max-w-md">
-                    مرکز نوآوری شهری بستری برای رشد ایده‌ها و تیم‌های نوپا است. ما با فراهم‌کردن فضای کار، مشاوره تخصصی،
+                    مرکز رشد بستری برای رشد ایده‌ها و تیم‌های نوپا است. ما با فراهم‌کردن فضای کار، مشاوره تخصصی،
                     شبکه‌سازی و اتصال به سرمایه‌گذاران، کارآفرینان را در مسیر تبدیل ایده به کسب‌وکار همراهی می‌کنیم.
                 </p>
             </div>
@@ -277,7 +277,7 @@
         </div>
 
         <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-            <p>© {{ date('Y') }} مرکز نوآوری شهری — تمامی حقوق محفوظ است.</p>
+            <p>© {{ date('Y') }} مرکز رشد — تمامی حقوق محفوظ است.</p>
             <p class="text-slate-500">ساخته‌شده برای رشد کسب‌وکارهای نوپا</p>
         </div>
     </div>

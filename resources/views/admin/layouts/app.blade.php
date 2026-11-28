@@ -95,7 +95,7 @@
         </main>
 
         <footer class="px-6 py-4 text-xs text-slate-400 text-center">
-            © {{ $site_settings['site_name'] ?? 'مرکز نوآوری شهری' }} — تمامی حقوق محفوظ است.
+            © {{ $site_settings['site_name'] ?? 'مرکز رشد' }} — تمامی حقوق محفوظ است.
         </footer>
     </div>
 </div>

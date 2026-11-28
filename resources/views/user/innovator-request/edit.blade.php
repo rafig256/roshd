@@ -122,7 +122,7 @@
                         انگیزه از فناور شدن <span class="text-red-500">*</span>
                     </label>
                     <textarea id="motivation" name="motivation" rows="5"
-                              placeholder="چرا می‌خواهید در مرکز نوآوری شهری فعالیت کنید و انتظار شما از این همکاری چیست؟"
+                              placeholder="چرا می‌خواهید در مرکز رشد فعالیت کنید و انتظار شما از این همکاری چیست؟"
                               class="w-full px-4 py-3 text-sm leading-7 rounded-xl border bg-slate-50 placeholder:text-slate-400 resize-y
                                      focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition
                                      @error('motivation') border-red-400 @else border-slate-300 @enderror">{{ old('motivation', $innovatorRequest->motivation) }}</textarea>
