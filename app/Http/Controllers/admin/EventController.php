@@ -249,8 +249,8 @@ class EventController extends Controller
             'title'                => $validated['title'],
             'description'          => $validated['description'] ?? null,
             'cover_image_path'     => $coverPath,
-            'starts_at'            => $starts, // 👈 استفاده از تاریخ تبدیل شده
-            'ends_at'              => $ends,   // 👈 استفاده از تاریخ تبدیل شده
+            'starts_at'            => $starts,
+            'ends_at'              => $ends,
             'location_type'        => $validated['location_type'],
             'location_address'     => $validated['location_address'] ?? null,
             'location_link'        => $validated['location_link'] ?? null,
@@ -260,11 +260,42 @@ class EventController extends Controller
             'requires_payment'     => $request->boolean('requires_payment'),
             'price_amount'         => $request->boolean('requires_payment') ? ($validated['price_amount'] ?? 0) : null,
             'price_currency'       => $validated['price_currency'] ?? 'IRT',
-            'registration_deadline'=> $deadline, // 👈 استفاده از تاریخ تبدیل شده
+            'registration_deadline'=> $deadline,
             'status'               => $validated['status'],
         ]);
 
-        // ... (بقیه کدهای مربوط به ذخیره دسته‌بندی، سخنرانان و جلسات بدون تغییر)
+        $event->categories()->sync($validated['categories'] ?? []);
+
+        if (!empty($validated['speakers'])) {
+            $event->speakers()->delete();
+            foreach ($validated['speakers'] as $speaker) {
+                EventSpeaker::create([
+                    'event_id' => $event->id,
+                    'user_id'  => $speaker['user_id'],
+                    'title'    => $speaker['title'] ?? null,
+                    'bio'      => $speaker['bio'] ?? null,
+                    'order'    => $speaker['order'] ?? 0,
+                ]);
+            }
+        }
+
+        if (!empty($validated['sessions'])) {
+            $event->sessions()->delete();
+            foreach ($validated['sessions'] as $session) {
+                EventSession::create([
+                    'event_id'     => $event->id,
+                    'title'        => $session['title'],
+                    'time_string'  => $session['time_string'],
+                    'location'     => $session['location'] ?? null,
+                    'duration'     => $session['duration'] ?? null,
+                    'description'  => $session['description'] ?? null,
+                    'order'        => $session['order'] ?? 0,
+                ]);
+            }
+        }
+
+        return redirect()->route('admin.events.index')
+            ->with('success', 'رویداد با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Event $event)
