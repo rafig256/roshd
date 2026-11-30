@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\OrganizationStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -74,5 +75,13 @@ class Organization extends Model
     public function joinRequests(): HasMany
     {
         return $this->hasMany(OrganizationJoinRequest::class, 'organization_id');
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'organization_members', 'organization_id', 'user_id')
+            ->using(OrganizationMember::class)
+            ->withPivot(['position', 'joined_at', 'left_at', 'is_active'])
+            ->withTimestamps();
     }
 }

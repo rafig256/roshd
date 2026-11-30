@@ -12,6 +12,8 @@ use App\Models\OrganizationMember;
 use Morilog\Jalali\CalendarUtils;
 use App\Enums\OrganizationStatus;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 
 class OrganizationController extends Controller
 {
@@ -42,6 +44,7 @@ class OrganizationController extends Controller
         return view('user.organizations.create', compact('categories', 'plan'));
     }
 
+
     public function store(Request $request)
     {
         if (auth()->user()->isBlocked()) {
@@ -52,8 +55,9 @@ class OrganizationController extends Controller
             return back()->with('error', 'برای ایجاد تیم، ابتدا باید درخواست فناوری شما تأیید شود.');
         }
 
+        // نماینده فقط یک تیم می‌تواند بسازد
         if (Organization::where('representative_id', auth()->id())->exists()) {
-            return back()->with('error', 'شما قبلاً نمایده یک تیم هستید. هر کاربر فقط می‌تواند نمایده یک تیم باشد.');
+            return back()->with('error', 'شما قبلاً نماینده یک تیم هستید. هر کاربر فقط می‌تواند نماینده یک تیم باشد.');
         }
 
         $plan = Plan::where('innovator_id', auth()->id())
@@ -78,19 +82,29 @@ class OrganizationController extends Controller
 
         $slug = auth()->id() . '-' . time();
 
-        Organization::create([
-            'slug'                   => $slug,
-            'name'                   => $validated['name'],
-            'representative_id'      => auth()->id(),
-            'plan_id'                => $plan->id,
-            'activity_category_id'   => $plan->activity_category_id,
-            'status'                 => 'team',
-            'description'            => $validated['description'],
-            'logo_path'              => $logoPath,
-            'team_approved_at'       => now(),
-            'team_approved_by'       => auth()->id(),
-            'team_expires_at'        => now()->addMonths(12),
-        ]);
+        DB::transaction(function () use ($validated, $plan, $logoPath, $slug) {
+            $organization = Organization::create([
+                'slug'                 => $slug,
+                'name'                 => $validated['name'],
+                'representative_id'    => auth()->id(),
+                'plan_id'              => $plan->id,
+                'activity_category_id' => $plan->activity_category_id,
+                'status'               => 'team',
+                'description'          => $validated['description'],
+                'logo_path'            => $logoPath,
+                'team_approved_at'     => now(),
+                'team_approved_by'     => auth()->id(),
+                'team_expires_at'      => now()->addMonths(12),
+            ]);
+
+            // افزودن سازنده به عنوان عضو فعال تیم
+            $organization->users()->attach(auth()->id(), [
+                'position'  => 'representative',
+                'joined_at' => now(),
+                'left_at'   => null,
+                'is_active' => true,
+            ]);
+        });
 
         return redirect()->route('user.dashboard')
             ->with('success', 'تیم شما با موفقیت ایجاد شد.');

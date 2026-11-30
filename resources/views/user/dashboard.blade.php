@@ -108,7 +108,7 @@
                             @endif
                         </p>
                         <p class="text-xs text-slate-500">تاریخ ثبت: {{ \Morilog\Jalali\Jalalian::fromCarbon($latestRequest->created_at)->format('Y/m/d') }}</p>
-                        
+
                         @if($latestRequest->status === 'approved')
                             <p class="text-xs text-emerald-600">شما اکنون به‌عنوان فناور عضو هستید.</p>
                         @endif
@@ -318,7 +318,7 @@
                 </span>
             </div>
         </div>
-        
+
         {{-- Show Company Rejection Reason --}}
         @if($latestOrganization->status === \App\Enums\OrganizationStatus::Team && $latestOrganization->company_rejection_reason)
             <div class="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">
@@ -373,6 +373,50 @@
         </span>
     @endif
 </div>
+
+            {{-- Products card --}}
+            @php
+                $user = auth()->user();
+                $team = $latestOrganization ?? null;
+            @endphp
+
+            <div class="group flex flex-col p-7 bg-white rounded-2xl border border-slate-200
+            hover:border-violet-200 hover:shadow-xl hover:shadow-violet-500/10 hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-400 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/30">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M20 7l-8-4-8 4 8 4 8-4zM4 7v10l8 4 8-4V7M12 11v10"/>
+                    </svg>
+                </div>
+
+                <h2 class="mt-5 text-lg font-bold text-slate-900">محصولات من</h2>
+
+                @if ($team)
+                    <p class="mt-2 text-sm leading-7 text-slate-600">
+                        محصول یا محصولات تیم خود را ثبت و مدیریت کنید تا در سایت مرکز رشد نمایش داده شوند.
+                    </p>
+                    <a href="{{ route('user.products.index') }}"
+                       class="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-violet-700 bg-violet-50 rounded-xl
+                  hover:bg-violet-100 transition-colors sm:self-start">
+                        مدیریت محصولات
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M19 12H5M11 6l-6 6 6 6"/>
+                        </svg>
+                    </a>
+                @else
+                    <p class="mt-2 text-sm leading-7 text-slate-600">
+                        برای ثبت محصول، ابتدا باید تیم (واحد فناور) خود را ایجاد کنید.
+                    </p>
+                    <span class="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-400 bg-slate-100 rounded-xl cursor-not-allowed sm:self-start">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+            ابتدا تیم ایجاد کنید
+        </span>
+                @endif
+            </div>
 
             {{-- 5. My Events --}}
             <div class="group flex flex-col p-7 bg-white rounded-2xl border border-slate-200

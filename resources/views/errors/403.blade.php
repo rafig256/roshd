@@ -24,8 +24,11 @@
         </h1>
 
         {{-- Message --}}
+        @php
+            $errorMessage = optional($exception)->getMessage();
+        @endphp
         <p class="mb-8 text-base sm:text-lg leading-8 text-slate-600">
-            شما دسترسی لازم برای مشاهده این صفحه را ندارید. در صورت نیاز با مدیر سیستم تماس بگیرید.
+            {{ $errorMessage ?? 'شما دسترسی لازم برای مشاهده این صفحه را ندارید. در صورت نیاز با مدیر سیستم تماس بگیرید.' }}
         </p>
 
         {{-- Action Button --}}

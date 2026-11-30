@@ -4,9 +4,25 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
+    use SoftDeletes;
+
+    protected $guarded = [];
+    protected $casts = [
+        'physical_specs' => 'array',
+        'software_specs' => 'array',
+        'lab_specs'      => 'array',
+        'tech_stack'     => 'array',
+        'tags'           => 'array',
+        'gallery'        => 'array',
+        'documents'      => 'array',
+        'launched_at'    => 'date',
+        'stage_changed_at' => 'datetime',
+        'is_featured'    => 'boolean',
+    ];
     protected function casts(): array
     {
         return [

@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -46,6 +48,19 @@ class User extends Authenticatable
     public function innovatorRequests()
     {
         return $this->hasMany(InnovatorRequest::class);
+    }
+
+    public function organizationMembers(): HasMany
+    {
+        return $this->hasMany(OrganizationMember::class, 'user_id');
+    }
+
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class, 'organization_members', 'user_id', 'organization_id')
+            ->using(OrganizationMember::class)
+            ->withPivot(['position', 'joined_at', 'left_at', 'is_active'])
+            ->withTimestamps();
     }
 
     public function isBlocked(): bool
