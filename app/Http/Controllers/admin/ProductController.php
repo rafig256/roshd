@@ -171,6 +171,33 @@ class ProductController extends Controller
         return view('admin.products.show', compact('product', 'st', 'statusValue'));
     }
 
+    /**
+     * تایید و انتشار محصول (تغییر وضعیت به published).
+     */
+    public function approve(Request $request, Product $product)
+    {
+        $product->update([
+            'status'      => 'published',
+            'launched_at' => $product->launched_at ?? now(),
+        ]);
+
+        return redirect()
+            ->route('admin.products.show', $product)
+            ->with('success', 'محصول با موفقیت منتشر شد.');
+    }
+
+    /**
+     * بایگانی محصول (تغییر وضعیت به archived).
+     */
+    public function archive(Request $request, Product $product)
+    {
+        $product->update(['status' => 'archived']);
+
+        return redirect()
+            ->route('admin.products.show', $product)
+            ->with('success', 'محصول با موفقیت بایگانی شد.');
+    }
+
     public function edit(Product $product)
     {
         $organizations = Organization::orderBy('name')->get();

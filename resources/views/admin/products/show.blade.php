@@ -64,7 +64,7 @@
     <div class="space-y-6">
 
         {{-- Product info --}}
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="px-6 py-4 border-b border-slate-200 flex items-center gap-3">
                 <span class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 8h.01M11 12h1v4h1"/></svg>
@@ -72,37 +72,37 @@
                 <h3 class="text-base font-semibold text-slate-800">اطلاعات محصول</h3>
             </div>
 
-            <dl class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
-                <div>
-                    <dt class="text-xs text-slate-400">نام محصول</dt>
+            <dl class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">نام محصول</dt>
                     <dd class="mt-1 text-base font-bold text-slate-900">{{ $product->name }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">نام انگلیسی</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">نام انگلیسی</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">{{ $product->name_en ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div class="sm:col-span-2">
-                    <dt class="text-xs text-slate-400">خلاصه</dt>
+                <div class="sm:col-span-2 border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">خلاصه</dt>
                     <dd class="mt-1 text-sm text-slate-700 whitespace-pre-line">{{ $product->summary ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div class="sm:col-span-2">
-                    <dt class="text-xs text-slate-400">توضیحات کامل</dt>
+                <div class="sm:col-span-2 border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">توضیحات کامل</dt>
                     <dd class="mt-2 p-4 text-sm leading-8 text-slate-700 bg-slate-50 rounded-lg border border-slate-100 whitespace-pre-line">{{ $product->description ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">دسته‌بندی</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">دسته‌بندی</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ ucfirst($product->category) }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">مرحله‌ی محصول</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">مرحله‌ی محصول</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ ucfirst($product->stage) }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">سطح آمادگی (TRL)</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">سطح آمادگی (TRL)</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800" dir="ltr">{{ $product->trl_level ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">تاریخ عرضه</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">تاریخ عرضه</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800" dir="ltr">
                         @if ($product->launched_at)
                             {{ \Morilog\Jalali\Jalalian::fromCarbon($product->launched_at)->format('Y/m/d') }}
@@ -111,16 +111,16 @@
                         @endif
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">فناوری‌های به‌کاررفته</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">فناوری‌های به‌کاررفته</dt>
                     <dd class="mt-1 text-sm text-slate-700">{{ implode('، ', (array) $product->tech_stack) ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">برچسب‌ها</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">برچسب‌ها</dt>
                     <dd class="mt-1 text-sm text-slate-700">{{ implode('، ', (array) $product->tags) ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">وب‌سایت</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">وب‌سایت</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">
                         @if ($product->website)
                             <a href="{{ $product->website }}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">{{ $product->website }}</a>
@@ -129,8 +129,8 @@
                         @endif
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">لینک دمو</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">لینک دمو</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">
                         @if ($product->demo_url)
                             <a href="{{ $product->demo_url }}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">{{ $product->demo_url }}</a>
@@ -139,8 +139,8 @@
                         @endif
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">لینک ویدیو</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">لینک ویدیو</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">
                         @if ($product->video_url)
                             <a href="{{ $product->video_url }}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">{{ $product->video_url }}</a>
@@ -149,15 +149,15 @@
                         @endif
                     </dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">منتشر卓越</dt>
+                <div class="border-l-2 border-indigo-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">محصول ویژه</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ $product->is_featured ? 'بله' : 'خیر' }}</dd>
                 </div>
             </dl>
         </section>
 
         {{-- Organization info --}}
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="px-6 py-4 border-b border-slate-200 flex items-center gap-3">
                 <span class="w-9 h-9 rounded-lg bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
@@ -165,20 +165,20 @@
                 <h3 class="text-base font-semibold text-slate-800">سازمان مالک</h3>
             </div>
 
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
-                <div>
-                    <dt class="text-xs text-slate-400">نام سازمان</dt>
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="border-l-2 border-fuchsia-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">نام سازمان</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ $org?->name ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">نماینده</dt>
+                <div class="border-l-2 border-fuchsia-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">نماینده</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ $org?->representative?->name ?? 'ثبت نشده' }}</dd>
                 </div>
             </div>
         </section>
 
         {{-- Creator info --}}
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="px-6 py-4 border-b border-slate-200 flex items-center gap-3">
                 <span class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-4.13a4 4 0 11-8 0 4 4 0 018 0zm6 0a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -186,17 +186,17 @@
                 <h3 class="text-base font-semibold text-slate-800">ایجادکننده</h3>
             </div>
 
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
-                <div>
-                    <dt class="text-xs text-slate-400">نام و نام خانوادگی</dt>
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="border-l-2 border-sky-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">نام و نام خانوادگی</dt>
                     <dd class="mt-1 text-sm font-medium text-slate-800">{{ $creatorName !== '' ? $creatorName : 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">کد ملی</dt>
+                <div class="border-l-2 border-sky-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">کد ملی</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">{{ $creator?->national_code ?? 'ثبت نشده' }}</dd>
                 </div>
-                <div>
-                    <dt class="text-xs text-slate-400">موبایل</dt>
+                <div class="border-l-2 border-sky-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">موبایل</dt>
                     <dd class="mt-1 text-sm text-slate-700" dir="ltr">{{ $creator?->mobile ?? 'ثبت نشده' }}</dd>
                 </div>
             </div>
@@ -204,7 +204,7 @@
 
         {{-- Media --}}
         @if (!empty($product->logo) || count((array) $product->gallery) > 0 || count((array) $product->documents) > 0)
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="px-6 py-4 border-b border-slate-200 flex items-center gap-3">
                 <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 16l4.58-4.59a2 2 0 112.82 2.82l-3 3.07a2 2 0 01-2.83 0l-3.3-3.31a2 2 0 010-2.82zM16 12a2 2 0 100-4 2 2 0 000 4z"/></svg>
@@ -212,9 +212,9 @@
                 <h3 class="text-base font-semibold text-slate-800">رسانه‌ها و مستندات</h3>
             </div>
 
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
-                <div>
-                    <dt class="text-xs text-slate-400">لوگو</dt>
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="border-l-2 border-amber-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">لوگو</dt>
                     <dd class="mt-1">
                         @if (!empty($product->logo))
                             <img src="{{ route('file.product', ['folder' => 'logos', 'filename' => basename($product->logo)]) }}" alt="{{ $product->name }}"
@@ -226,8 +226,8 @@
                 </div>
 
                 @if (count((array) $product->gallery) > 0)
-                <div class="sm:col-span-2">
-                    <dt class="text-xs text-slate-400">گالری تصاویر</dt>
+                <div class="sm:col-span-2 border-l-2 border-amber-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">گالری تصاویر</dt>
                     <dd class="mt-1 flex flex-wrap gap-2">
                         @foreach ((array) $product->gallery as $imgPath)
                             <img src="{{ Storage::disk('public')->url($imgPath) }}" alt=""
@@ -238,8 +238,8 @@
                 @endif
 
                 @if (count((array) $product->documents) > 0)
-                <div class="sm:col-span-2">
-                    <dt class="text-xs text-slate-400">مستندات</dt>
+                <div class="sm:col-span-2 border-l-2 border-amber-500 pl-3">
+                    <dt class="text-xs text-slate-400 uppercase tracking-wider">مستندات</dt>
                     <dd class="mt-1 space-y-2">
                         @foreach ((array) $product->documents as $doc)
                             @php($docPath = is_array($doc) ? ($doc['path'] ?? null) : $doc)
@@ -258,12 +258,30 @@
         @endif
 
         {{-- Actions --}}
-        <div class="flex flex-col sm:flex-row sm:justify-end gap-3">
-            <a href="{{ route('admin.products.edit', $product->id) }}"
-               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 3l5 5L8 21H3v-5L16 3z"/></svg>
-                ویرایش محصول
-            </a>
+        <div class="flex flex-col sm:flex-row sm:justify-end gap-3 pt-6">
+            @if ($statusValue !== 'published')
+                <form method="POST" action="{{ route('admin.products.approve', $product->id) }}"
+                      onsubmit="return confirm('آیا از تایید و انتشار این محصول مطمئن هستید؟');">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        تایید و انتشار
+                    </button>
+                </form>
+            @endif
+
+            @if ($statusValue !== 'archived')
+                <form method="POST" action="{{ route('admin.products.archive', $product->id) }}"
+                      onsubmit="return confirm('آیا از بایگانی این محصول مطمئن هستید؟');">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15H4a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2zM7 10h10M7 15h10"/></svg>
+                        رد محصول (بایگانی)
+                    </button>
+                </form>
+            @endif
 
             <a href="{{ route('admin.products.index') }}"
                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">

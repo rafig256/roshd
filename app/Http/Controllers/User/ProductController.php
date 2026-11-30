@@ -303,8 +303,20 @@ class ProductController extends Controller
             $specs[$key] = $items ?: null;
         }
 
-        // وضعیت جدید: 'submit' → pending_review، 'save' → حفظ وضعیت فعلی
-        $newStatus = $validated['action'] === 'submit' ? 'pending_review' : $product->status;
+        // ── تعیین وضعیت جدید ──
+        if ($validated['action'] === 'submit') {
+            // اگر کاربر دکمه ارسال را زد
+            $newStatus = 'pending_review';
+        } else {
+            // اگر دکمه ذخیره را زد
+            if (in_array($product->status, ['published', 'approved'])) {
+                // اگر محصول قبلاً منتشر شده بود، با ویرایش باید به حالت بررسی برگردد
+                $newStatus = 'pending_review';
+            } else {
+                // در غیر این صورت وضعیت فعلی حفظ می‌شود (مثلاً draft)
+                $newStatus = $product->status;
+            }
+        }
 
         $storedPaths = [];
         $pathsToDelete = [];

@@ -53,6 +53,10 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 Route::get('/organizations', [PublicOrganizationController::class, 'index'])->name('public.organizations.index');
 Route::get('/organizations/{organization}', [PublicOrganizationController::class, 'show'])->name('public.organizations.show');
 
+// مسیرهای عمومی محصولات (فقط منتشرشده‌ها)
+Route::get('/products/browse', [App\Http\Controllers\Public\ProductController::class, 'index'])->name('public.products.index');
+Route::get('/products/browse/{product}', [App\Http\Controllers\Public\ProductController::class, 'show'])->name('public.products.show');
+
 // مسیرهای عمومی اخبار
 Route::get('/news', [PublicNewsController::class, 'index'])->name('public.news.index');
 Route::get('/news/{news:slug}', [PublicNewsController::class, 'show'])->name('public.news.show');
@@ -194,6 +198,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // مدیریت محصولات
         Route::resource('products', AdminProductController::class);
+        Route::post('/products/{product}/approve', [AdminProductController::class, 'approve'])->name('products.approve');
+        Route::post('/products/{product}/archive', [AdminProductController::class, 'archive'])->name('products.archive');
 
     });
 });

@@ -174,7 +174,7 @@
                         <label for="logo" class="{{ $label }}">لوگو</label>
                         @if (!empty($product->logo))
                             <div class="mb-3 flex items-center gap-3">
-                                <img src="{{ route('file.product', ['folder' => 'products/logos', 'filename' => basename($product->logo)]) }}"
+                                <img src="{{ route('file.product', ['folder' => 'logos', 'filename' => basename($product->logo)]) }}"
                                      class="w-14 h-14 shrink-0 rounded-xl object-cover border border-slate-200">
                                 <span class="text-xs text-slate-400">برای تغییر لوگو، فایل جدید انتخاب کنید.</span>
                             </div>

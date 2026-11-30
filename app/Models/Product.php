@@ -37,30 +37,20 @@ class Product extends Model
         'gallery',
         'documents',
         'code',
+        'published_at', // این فیلد را اگر در دیتابیس دارید، به Fillable اضافه کنید
     ];
 
-    protected $casts = [
-        'physical_specs' => 'array',
-        'software_specs' => 'array',
-        'lab_specs'      => 'array',
-        'tech_stack'     => 'array',
-        'tags'           => 'array',
-        'gallery'        => 'array',
-        'documents'      => 'array',
-        'launched_at'    => 'date',
-        'stage_changed_at' => 'datetime',
-        'is_featured'    => 'boolean',
-    ];
+    // تعریف فقط به صورت متد (روش مدرن لاراول)
     protected function casts(): array
     {
         return [
-            'physical_specs' => 'array',
-            'software_specs' => 'array',
-            'lab_specs'      => 'array',
-            'tech_stack'     => 'array',
-            'tags'           => 'array',
-            'gallery'        => 'array',
-            'documents'      => 'array',
+            'physical_specs'   => 'array',
+            'software_specs'   => 'array',
+            'lab_specs'        => 'array',
+            'tech_stack'       => 'array',
+            'tags'             => 'array',
+            'gallery'          => 'array',
+            'documents'        => 'array',
             'stage_changed_at' => 'datetime',
             'published_at'     => 'datetime',
             'launched_at'      => 'date',

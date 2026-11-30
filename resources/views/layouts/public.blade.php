@@ -36,6 +36,7 @@
         ['label' => 'اخبار',          'href' => route('public.news.index')],
         ['label' => 'رویدادها',       'href' => route('public.events.index')],
         ['label' => 'واحدهای فناور',  'href' => route('public.organizations.index')],
+        ['label' => 'محصولات',        'href' => route('public.products.index')],
         ['label' => 'درباره ما',      'href' => route('public.pages.about')],
         ['label' => 'تماس با ما',     'href' => route('public.pages.contact')],
     ];
