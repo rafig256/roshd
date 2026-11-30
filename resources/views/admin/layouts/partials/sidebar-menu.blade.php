@@ -17,8 +17,6 @@
 <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
     @foreach ($menu as $item)
         @php
-            // بررسی می‌کنیم آیا روت فعلی با این آیتم مطابقت دارد یا خیر
-            // از * استفاده می‌کنیم تا صفحات زیرمجموعه (مثل admin.news.create) هم فعال شوند
             $isActive = request()->routeIs($item['route'] . '*');
         @endphp
         <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"

@@ -49,10 +49,8 @@
         $st = $statusStyles[$product->status] ?? 'bg-slate-100 text-slate-700 border-slate-200';
     @endphp
 
-    <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50 via-white to-white min-h-[calc(100vh-5rem)]">
+    <section class="relative overflow-visible bg-gradient-to-b from-indigo-50 via-white to-white min-h-[calc(100vh-5rem)]">
         <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-300/30 blur-3xl"></div>
-        <div class="pointer-events-none absolute top-48 -left-24 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl"></div>
-
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
 
             {{-- ============ Header ============ --}}
@@ -95,7 +93,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
                 {{-- Left: Sticky Column (Media, Org, Creator) --}}
-                <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-6 lg:h-fit">
+                <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-6 self-start">
+
                     {{-- Logo --}}
                     @if (!empty($product->logo))
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
