@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // --- کنترلرهای پنل مدیریت (Admin) ---
@@ -79,7 +80,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->name('user.')->group(function () {
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [UserLoginController::class, 'logout'])->name('logout');
-    
+
     // درخواست فناوری
     Route::get('/innovator-request', [UserInnovatorRequestController::class, 'create'])->name('innovator-request.create');
     Route::post('/innovator-request', [UserInnovatorRequestController::class, 'store'])->name('innovator-request.store');
@@ -98,7 +99,7 @@ Route::middleware('auth')->name('user.')->group(function () {
     Route::get('/my-team/{organization}', [UserOrganizationController::class, 'show'])->name('organizations.show');
     Route::get('/my-team/{organization}/edit', [UserOrganizationController::class, 'edit'])->name('organizations.edit');
     Route::put('/my-team/{organization}', [UserOrganizationController::class, 'update'])->name('organizations.update');
-    
+
     Route::put('/my-team/{organization}/members/{member}', [UserOrganizationController::class, 'updateMemberPosition'])->name('organizations.members.update');
     Route::delete('/my-team/{organization}/members/{member}', [UserOrganizationController::class, 'removeMember'])->name('organizations.members.destroy');
     Route::post('/my-team/{organization}/join-requests/{joinRequest}/approve', [UserOrganizationJoinRequestController::class, 'approve'])->name('organizations.join-requests.approve');
@@ -123,13 +124,16 @@ Route::middleware('auth')->name('user.')->group(function () {
 
     // دانلود رزومه
     Route::get('/download/resume/{filename}', [FileController::class, 'downloadResume'])->name('download.resume');
+
+    //محصولات
+    Route::resource('products', ProductController::class);
 });
 
 // ==========================================
 // ۳. مسیرهای پنل مدیریت (فقط ادمین‌ها)
 // ==========================================
 Route::prefix('admin')->name('admin.')->group(function () {
-    
+
     Route::middleware('guest')->group(function () {
         Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
         Route::post('/login', [AdminLoginController::class, 'login'])->name('login.submit');
@@ -138,7 +142,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'role:super_admin|site_admin|expert|pr_officer'])->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::post('/logout', [AdminLoginController::class, 'logout'])->name('logout');
-        
+
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 
@@ -154,18 +158,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/innovator-requests/{innovatorRequest}', [AdminInnovatorRequestController::class, 'show'])->name('innovator-requests.show');
         Route::post('/innovator-requests/{innovatorRequest}/approve', [AdminInnovatorRequestController::class, 'approve'])->name('innovator-requests.approve');
         Route::post('/innovator-requests/{innovatorRequest}/reject', [AdminInnovatorRequestController::class, 'reject'])->name('innovator-requests.reject');
-        
+
         Route::get('/plans', [AdminPlanController::class, 'index'])->name('plans.index');
         Route::get('/plans/{plan}', [AdminPlanController::class, 'show'])->name('plans.show');
         Route::post('/plans/{plan}/approve', [AdminPlanController::class, 'approve'])->name('plans.approve');
         Route::post('/plans/{plan}/reject', [AdminPlanController::class, 'reject'])->name('plans.reject');
-        
+
         // درخواست‌های تبدیل به شرکت
         Route::get('/company-requests', [CompanyRequestController::class, 'index'])->name('company-requests.index');
         Route::get('/company-requests/{organization}', [CompanyRequestController::class, 'show'])->name('company-requests.show');
         Route::post('/company-requests/{organization}/approve', [CompanyRequestController::class, 'approve'])->name('company-requests.approve');
         Route::post('/company-requests/{organization}/reject', [CompanyRequestController::class, 'reject'])->name('company-requests.reject');
-        
+
         Route::get('/download/resume/{filename}', [FileController::class, 'downloadResume'])->name('download.resume');
 
         // مدیریت سازمان‌ها (تیم‌ها و شرکت‌ها)
