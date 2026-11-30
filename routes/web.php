@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\LoginController as UserLoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\FileController;
@@ -190,6 +191,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('events', EventController::class);
         Route::get('/events/{event}/registrations', [App\Http\Controllers\Admin\EventController::class, 'registrations'])->name('events.registrations');
+
+        // مدیریت محصولات
+        Route::resource('products', AdminProductController::class);
 
     });
 });

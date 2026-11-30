@@ -5,6 +5,7 @@
         ['label' => 'درخواست‌های فناوری', 'route' => 'admin.innovator-requests.index', 'icon' => 'M9 12l2 2 4-4M7 4h10a2 2 0 012 2v14l-3-2-4 2-4-2-3 2V6a2 2 0 012-2z'],
         ['label' => 'ایده های محوری',   'route' => 'admin.plans.index', 'icon' => 'M9 12l2 2 4-4M7 4h10a2 2 0 012 2v14l-3-2-4 2-4-2-3 2V6a2 2 0 012-2z'],
         ['label' => 'واحدهای فناور', 'route' => 'admin.organizations.index', 'icon' => 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6'],
+        ['label' => 'محصولات',    'route' => 'admin.products.index', 'icon' => 'M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.29-.707l-5-4.83a1 1 0 00-1.42 0l-5 4.83a1 1 0 00-.29.707V19a2 2 0 002 2zM13 17V8l-5-4 5-4v9'],
         ['label' => 'دسته‌بندی اخبار', 'route' => 'admin.news-categories.index', 'icon' => 'M5 9l-3 6 3 6M9 5l6-3v12l-6 3M9 5l6 3v12'],
         ['label' => 'اخبار',    'route' => 'admin.news.index', 'icon' => 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h11l5 5v9a2 2 0 01-2 2zM7 8h6M7 12h10M7 16h10'],
         ['label' => 'رویدادها', 'route' => 'admin.events.index', 'icon' => 'M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
