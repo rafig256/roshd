@@ -41,7 +41,7 @@ class EventController extends Controller
         return view('admin.events.create', compact('users', 'categories'));
     }
 
-        public function store(Request $request)
+    public function store(Request $request)
     {
         $validated = $request->validate([
             'title'                => 'required|string|max:255',
@@ -84,8 +84,8 @@ class EventController extends Controller
         // تبدیل تاریخ شمسی به میلادی
         $starts = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['starts_at'])->toCarbon();
         $ends = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['ends_at'])->toCarbon();
-        $deadline = isset($validated['registration_deadline']) && $validated['registration_deadline'] 
-            ? \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['registration_deadline'])->toCarbon() 
+        $deadline = isset($validated['registration_deadline']) && $validated['registration_deadline']
+            ? \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['registration_deadline'])->toCarbon()
             : null;
 
         // اعتبارسنجی منطقی
@@ -217,8 +217,8 @@ class EventController extends Controller
         // 👇 تبدیل تاریخ شمسی به میلادی
         $starts = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['starts_at'])->toCarbon();
         $ends = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['ends_at'])->toCarbon();
-        $deadline = isset($validated['registration_deadline']) && $validated['registration_deadline'] 
-            ? \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['registration_deadline'])->toCarbon() 
+        $deadline = isset($validated['registration_deadline']) && $validated['registration_deadline']
+            ? \Morilog\Jalali\Jalalian::fromFormat('Y/m/d H:i', $validated['registration_deadline'])->toCarbon()
             : null;
 
         // 👇 اعتبارسنجی منطقی

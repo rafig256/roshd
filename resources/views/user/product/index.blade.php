@@ -116,7 +116,7 @@
                             <div class="p-5 flex-1">
                                 <div class="flex items-start gap-3">
                                     @if (!empty($product->logo))
-                                        <img src="{{ route('file.logo', basename($product->logo)) }}" alt="{{ $product->name }}"
+                                        <img src="{{ route('file.product', ['folder' => 'logos', 'filename' => basename($product->logo)]) }}" alt="{{ $product->name }}"\
                                              class="w-14 h-14 shrink-0 rounded-xl object-cover border border-slate-200">
                                     @else
                                         <div class="w-14 h-14 shrink-0 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center text-xl font-extrabold">

@@ -10,7 +10,35 @@ class Product extends Model
 {
     use SoftDeletes;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'organization_id',
+        'created_by',
+        'slug',
+        'name',
+        'name_en',
+        'summary',
+        'description',
+        'logo',
+        'website',
+        'demo_url',
+        'video_url',
+        'category',
+        'stage',
+        'trl_level',
+        'stage_changed_at',
+        'launched_at',
+        'physical_specs',
+        'software_specs',
+        'lab_specs',
+        'tech_stack',
+        'tags',
+        'status',
+        'is_featured',
+        'gallery',
+        'documents',
+        'code',
+    ];
+
     protected $casts = [
         'physical_specs' => 'array',
         'software_specs' => 'array',

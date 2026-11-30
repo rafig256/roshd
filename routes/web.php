@@ -1,42 +1,42 @@
 <?php
 
-use App\Http\Controllers\admin\ProductController;
+use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\CompanyRequestController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EventCategoryController;
+use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\InnovatorRequestController as AdminInnovatorRequestController;
+use App\Http\Controllers\Admin\NewsCategoryController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\LoginController as UserLoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Public\EventController as PublicEventController;
+use App\Http\Controllers\Public\NewsController as PublicNewsController;
+use App\Http\Controllers\Public\OrganizationController as PublicOrganizationController;
+use App\Http\Controllers\Public\OrganizationJoinRequestController as PublicOrganizationJoinRequestController;
+use App\Http\Controllers\Public\PageController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\EventController as UserEventController;
+use App\Http\Controllers\User\EventRegistrationController;
+use App\Http\Controllers\User\InnovatorRequestController as UserInnovatorRequestController;
+use App\Http\Controllers\User\OrganizationController as UserOrganizationController;
+use App\Http\Controllers\User\OrganizationJoinRequestController as UserOrganizationJoinRequestController;
+use App\Http\Controllers\User\PlanController as UserPlanController;
+use App\Http\Controllers\User\ProductController;
+use App\Http\Controllers\User\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // --- کنترلرهای پنل مدیریت (Admin) ---
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
-use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\InnovatorRequestController as AdminInnovatorRequestController;
-use App\Http\Controllers\Admin\PlanController as AdminPlanController;
-use App\Http\Controllers\Admin\CompanyRequestController;
-use App\Http\Controllers\Admin\OrganizationController;
-use App\Http\Controllers\Admin\NewsCategoryController;
-use App\Http\Controllers\Admin\NewsController;
-use App\Http\Controllers\Admin\EventCategoryController;
-use App\Http\Controllers\Admin\EventController;
-use App\Http\Controllers\FileController;
-use App\Http\Controllers\HomeController;
 
 // --- کنترلرهای عمومی (Public) ---
-use App\Http\Controllers\Public\OrganizationController as PublicOrganizationController;
-use App\Http\Controllers\Public\OrganizationJoinRequestController as PublicOrganizationJoinRequestController;
-use App\Http\Controllers\Public\NewsController as PublicNewsController;
-use App\Http\Controllers\Public\EventController as PublicEventController;
-use App\Http\Controllers\Public\PageController;
 
 // --- کنترلرهای کاربران عادی (User) ---
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Auth\LoginController as UserLoginController;
-use App\Http\Controllers\User\DashboardController as UserDashboardController;
-use App\Http\Controllers\User\InnovatorRequestController as UserInnovatorRequestController;
-use App\Http\Controllers\User\PlanController as UserPlanController;
-use App\Http\Controllers\User\OrganizationController as UserOrganizationController;
-use App\Http\Controllers\User\OrganizationJoinRequestController as UserOrganizationJoinRequestController;
-use App\Http\Controllers\User\EventRegistrationController;
-use App\Http\Controllers\User\ProfileController;
-use App\Http\Controllers\User\EventController as UserEventController;
 
 // ==========================================
 // ۱. مسیرهای عمومی سایت (بدون نیاز به لاگین)
@@ -64,6 +64,8 @@ Route::get('/events/{event:slug}', [PublicEventController::class, 'show'])->name
 Route::get('/storage/logos/{filename}', [FileController::class, 'showLogo'])->name('file.logo');
 Route::get('/storage/news-covers/{filename}', [FileController::class, 'showNewsCover'])->name('file.news-cover');
 Route::get('/storage/event-covers/{filename}', [FileController::class, 'showEventCover'])->name('file.event-cover');
+Route::get('/storage/products/{folder}/{filename}', [FileController::class, 'showProductFile'])->name('file.product');
+
 
 // مسیرهای صفحات عمومی
 Route::get('/about', [PageController::class, 'about'])->name('public.pages.about');
