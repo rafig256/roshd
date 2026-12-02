@@ -1,0 +1,37 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-BoJimJE1.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/vazirmatn-arabic-wght-normal-Cafbb7Zc.woff2",
+      "assets/vazirmatn-latin-wght-normal-BFexNX-K.woff2",
+      "assets/vazirmatn-latin-ext-wght-normal-tDTa1Fj6.woff2"
+    ]
+  },
+  "resources/fonts/vazirmatn-arabic-wght-normal.woff2": {
+    "file": "assets/vazirmatn-arabic-wght-normal-Cafbb7Zc.woff2",
+    "src": "resources/fonts/vazirmatn-arabic-wght-normal.woff2"
+  },
+  "resources/fonts/vazirmatn-latin-ext-wght-normal.woff2": {
+    "file": "assets/vazirmatn-latin-ext-wght-normal-tDTa1Fj6.woff2",
+    "src": "resources/fonts/vazirmatn-latin-ext-wght-normal.woff2"
+  },
+  "resources/fonts/vazirmatn-latin-wght-normal.woff2": {
+    "file": "assets/vazirmatn-latin-wght-normal-BFexNX-K.woff2",
+    "src": "resources/fonts/vazirmatn-latin-wght-normal.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DESedlM6.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-DVB7LGv8.css"
+    ]
+  }
+}
