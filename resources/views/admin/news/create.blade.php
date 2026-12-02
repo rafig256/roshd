@@ -76,11 +76,27 @@
 
         {{-- Body --}}
         <div>
-            <label for="body" class="block mb-2 text-sm font-medium text-slate-700">متن کامل خبر <span class="text-red-500">*</span></label>
-            <textarea id="body" name="body" rows="15"
-                      class="w-full px-4 py-2.5 text-sm rounded-lg border bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none @error('body') border-red-400 @else border-slate-300 @enderror">{{ old('body') }}</textarea>
-            <p class="mt-1.5 text-xs text-slate-400">متن کامل خبر. ویرایشگر متن غنی در آینده اضافه خواهد شد.</p>
-            @error('body') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+            <label for="body-editor" class="block mb-2 text-sm font-medium text-slate-700">
+                متن کامل خبر <span class="text-red-500">*</span>
+            </label>
+
+            {{-- Quill editor --}}
+            <div id="body-editor" class="bg-white rounded-lg"></div>
+
+            {{-- فیلد واقعی ارسالی به Laravel --}}
+            <textarea
+                id="body"
+                name="body"
+                class="hidden"
+            >{{ old('body') }}</textarea>
+
+            <p class="mt-1.5 text-xs text-slate-400">
+                متن کامل خبر را در ویرایشگر وارد کنید.
+            </p>
+
+            @error('body')
+            <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
         {{-- Cover Image --}}

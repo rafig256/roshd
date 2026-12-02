@@ -72,8 +72,8 @@
 
         {{-- Body --}}
         <div class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-            <div class="text-base leading-9 text-slate-700 break-words">
-                {!! nl2br(e($news->body)) !!}
+            <div class="text-base leading-9 text-slate-700 break-words news-content">
+                {!! $news->body !!}
             </div>
         </div>
 
