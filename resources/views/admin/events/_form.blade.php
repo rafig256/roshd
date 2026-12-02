@@ -123,10 +123,23 @@
             </div>
 
             <div>
-                <label for="description" class="{{ $label }}">توضیحات <span class="text-red-500">*</span></label>
-                <textarea id="description" name="description" rows="6"
-                          class="{{ $input }} leading-7 resize-y @error('description') border-red-400 @else border-slate-300 @enderror">{{ $v('description') }} </textarea>
-                @error('description') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+                <label for="description-editor" class="{{ $label }}">
+                    توضیحات <span class="text-red-500">*</span>
+                </label>
+
+                {{-- Quill Editor --}}
+                <div id="description-editor" class="bg-white rounded-lg"></div>
+
+                {{-- Hidden textarea for form submission --}}
+                <textarea
+                    id="description"
+                    name="description"
+                    class="hidden"
+                >{{ $v('description') }}</textarea>
+
+                @error('description')
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>

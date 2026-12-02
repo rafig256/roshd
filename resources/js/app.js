@@ -1,13 +1,17 @@
+
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 
-document.addEventListener('DOMContentLoaded', function () {
-    const editorElement = document.getElementById('body-editor');
+// راه‌اندازی عمومی ویرایشگر Quill
+function initializeQuill(editorId, fieldId) {
+    const editorElement = document.getElementById(editorId);
 
-    // فقط در صفحاتی که ویرایشگر وجود دارد اجرا شود
+    // اگر ویرایشگر در این صفحه وجود ندارد، خارج شو
     if (!editorElement) return;
 
-    const bodyField = document.getElementById('body');
+    const field = document.getElementById(fieldId);
+
+    if (!field) return;
 
     const quill = new Quill(editorElement, {
         theme: 'snow',
@@ -24,19 +28,30 @@ document.addEventListener('DOMContentLoaded', function () {
         },
     });
 
-    // محتوای قبلی (مثلاً در صورت خطای اعتبارسنجی)
-    if (bodyField.value) {
-        quill.clipboard.dangerouslyPasteHTML(bodyField.value);
+    // بارگذاری محتوای قبلی
+    if (field.value) {
+        quill.clipboard.dangerouslyPasteHTML(field.value);
     }
 
     // تنظیم پیش‌فرض راست‌چین برای متن فارسی
     quill.format('direction', 'rtl');
     quill.format('align', 'right');
 
-    // انتقال محتوای ویرایشگر به فیلد body هنگام ارسال فرم
+    // انتقال محتوای ویرایشگر به فیلد مخفی هنگام ارسال فرم
     const form = editorElement.closest('form');
 
-    form.addEventListener('submit', function () {
-        bodyField.value = quill.getSemanticHTML();
-    });
+    if (form) {
+        form.addEventListener('submit', function () {
+            field.value = quill.getSemanticHTML();
+        });
+    }
+}
+
+// اجرای ویرایشگرها پس از بارگذاری صفحه
+document.addEventListener('DOMContentLoaded', function () {
+    // فرم ایجاد و ویرایش خبر
+    initializeQuill('body-editor', 'body');
+
+    // فرم ایجاد و ویرایش رویداد
+    initializeQuill('description-editor', 'description');
 });
