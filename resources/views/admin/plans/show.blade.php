@@ -127,7 +127,17 @@
 
                 <div>
                     <dt class="text-xs text-slate-400">توضیحات مفصل</dt>
-                    <dd class="mt-2 p-4 text-sm leading-8 text-slate-700 bg-slate-50 rounded-lg border border-slate-100 whitespace-pre-line">{{ $plan->description ?: 'ثبت نشده' }}</dd>
+
+                    <dd class="mt-2 p-4 text-sm leading-8 text-slate-700 bg-slate-50 rounded-lg border border-slate-100
+               min-w-0 max-w-full overflow-hidden break-words">
+                        @if($plan->description)
+                            <div class="plan-description">
+                                {!! $plan->description !!}
+                            </div>
+                        @else
+                            ثبت نشده
+                        @endif
+                    </dd>
                 </div>
             </dl>
         </section>

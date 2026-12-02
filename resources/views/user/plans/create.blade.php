@@ -130,16 +130,22 @@
 
                 {{-- Description --}}
                 <div>
-                    <label for="description" class="block mb-2 text-sm font-medium text-slate-700">
+                    <label for="description-editor" class="block mb-2 text-sm font-medium text-slate-700">
                         توضیحات مفصل <span class="text-red-500">*</span>
                     </label>
-                    <textarea id="description" name="description" rows="6"
-                              placeholder="مسئله‌ای که حل می‌کنید، راهکار پیشنهادی، مخاطبان هدف، مزیت رقابتی و مراحل اجرای طرح را شرح دهید..."
-                              class="w-full px-4 py-3 text-sm leading-7 rounded-xl border bg-slate-50 placeholder:text-slate-400 resize-y
-                                     focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition
-                                     @error('description') border-red-400 @else border-slate-300 @enderror">{{ old('description') }}</textarea>
+
+                    {{-- Quill Editor --}}
+                    <div id="description-editor" class="bg-slate-50 rounded-xl"></div>
+
+                    {{-- Hidden textarea --}}
+                    <textarea
+                        id="description"
+                        name="description"
+                        class="hidden"
+                    >{{ old('description') }}</textarea>
+
                     @error('description')
-                        <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 

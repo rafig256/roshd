@@ -15,10 +15,11 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::all();
-        return view('user.product.index' , compact('products'));
+        $organization = $request->user()->organizations()->first();
+        $products = $organization ? Product::where('organization_id', $organization->id)->get() : collect();
+        return view('user.product.index', compact('products'));
     }
 
     /**

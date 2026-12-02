@@ -166,9 +166,23 @@
                         @error('summary')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                     </div>
                     <div class="sm:col-span-2">
-                        <label for="description" class="{{ $label }}">توضیحات کامل</label>
-                        <textarea id="description" name="description" rows="6" class="{{ $input }}">{{ old('description', $product->description) }}</textarea>
-                        @error('description')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                        <label for="description-editor" class="{{ $label }}">
+                            توضیحات کامل
+                        </label>
+
+                        {{-- Quill Editor --}}
+                        <div id="description-editor" class="bg-white rounded-lg"></div>
+
+                        {{-- Hidden textarea --}}
+                        <textarea
+                            id="description"
+                            name="description"
+                            class="hidden"
+                        >{{ old('description', $product->description) }}</textarea>
+
+                        @error('description')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="sm:col-span-2">
                         <label for="logo" class="{{ $label }}">لوگو</label>

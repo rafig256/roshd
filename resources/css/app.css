@@ -73,3 +73,22 @@
 #body-editor .ql-editor {
     min-height: 300px;
 }
+
+.plan-description {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.plan-description img,
+.plan-description video,
+.plan-description iframe {
+    max-width: 100%;
+}
+
+.plan-description pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
