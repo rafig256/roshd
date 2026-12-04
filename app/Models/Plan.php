@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Cache;
 
 class Plan extends Model
 {
@@ -35,6 +36,16 @@ class Plan extends Model
         'status' => PlanStatus::class,
         'reviewed_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::created(function () {
+            Cache::forget('menu_badge_counts');
+        });
+        static::updated(function () {
+            Cache::forget('menu_badge_counts');
+        });
+    }
 
     public function innovator(): BelongsTo
     {
