@@ -78,17 +78,24 @@ class UserController extends Controller
             'family'      => 'required',
             'national_code' => 'required|unique:users,national_code,' . $user->id,
             'mobile'      => 'required|unique:users,mobile,' . $user->id,
+            'password'    => 'nullable|string|min:6',
             'status'      => 'required|in:active,blocked',
             'roles'       => 'array',
         ]);
 
-        $user->update([
+        $data = [
             'name'         => $request->name,
             'family'       => $request->family,
             'national_code' => $request->national_code,
             'mobile'       => $request->mobile,
             'status'       => $request->status,
-        ]);
+        ];
+
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $user->update($data);
 
         $user->syncRoles($request->roles ?? []);
 

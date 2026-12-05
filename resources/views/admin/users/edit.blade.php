@@ -94,6 +94,15 @@
                     @error('mobile') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
 
+                {{-- Password --}}
+                <div>
+                    <label for="password" class="block mb-2 text-sm font-medium text-slate-700">رمز عبور جدید</label>
+                    <input type="password" id="password" name="password"
+                           class="w-full px-4 py-2.5 text-sm rounded-lg border bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none @error('password') border-red-400 @else border-slate-300 @enderror">
+                    <p class="mt-1.5 text-xs text-slate-500">خالی بگذارید اگر می‌خواهید رمز عبور تغییر نکند.</p>
+                    @error('password') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+
                 {{-- Status --}}
                 <div>
                     <label for="status" class="block mb-2 text-sm font-medium text-slate-700">وضعیت</label>
