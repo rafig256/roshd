@@ -92,3 +92,17 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+.news-content {
+    min-width: 0;
+    max-width: 100%;
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.news-content img,
+.news-content video,
+.news-content iframe {
+    max-width: 100%;
+}

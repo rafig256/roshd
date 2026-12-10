@@ -13,6 +13,7 @@
     $authorName = trim(($author?->name ?? '') . ' ' . ($author?->family ?? ''));
 @endphp
 
+
 <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50 via-white to-white">
     <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-300/30 blur-3xl"></div>
     <div class="pointer-events-none absolute top-48 -left-24 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl"></div>
@@ -72,8 +73,8 @@
 
         {{-- Body --}}
         <div class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-            <div class="text-base leading-9 text-slate-700 break-words news-content">
-                {!! $news->body !!}
+            <div class="text-base leading-9 text-slate-700 news-content">
+                {!! str_replace(['&nbsp;', "\xc2\xa0"], ' ', $news->body) !!}
             </div>
         </div>
 
