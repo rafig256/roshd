@@ -78,8 +78,11 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden shadow-xl shadow-slate-900/5 border border-slate-200">
             @foreach ($homeStats as $stat)
                 <div class="bg-white px-6 py-8 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-l from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent">
-                        {{ $stat['value'] }}
+                    <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-l from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent"
+                         data-countup
+                         data-target="{{ $stat['numeric'] ?? 0 }}"
+                         data-suffix="+">
+                        ۰
                     </div>
                     <div class="mt-2 text-sm font-medium text-slate-500">{{ $stat['label'] }}</div>
                 </div>
@@ -423,6 +426,11 @@
 <style>
     .events-scroller { scrollbar-width: none; -ms-overflow-style: none; }
     .events-scroller::-webkit-scrollbar { display: none; }
+    [data-countup] {
+        font-variant-numeric: tabular-nums;  /* ارقام هم‌عرض → بدون لرزش */
+        display: inline-block;
+        min-width: 2ch;
+    }
 </style>
 @endpush
 
@@ -462,6 +470,59 @@
         slider.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
         update();
+    })();
+</script>
+<script>
+    (function () {
+        const els = document.querySelectorAll('[data-countup]');
+        if (!els.length) return;
+
+        const toFa = (n) => String(n).replace(/\d/g, d =>
+            '۰۱۲۳۴۵۶۷۸۹'[d]
+        );
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function animate(el) {
+            const target = parseInt(el.dataset.target, 10) || 0;
+            const suffix = el.dataset.suffix || '';
+
+            // دسترسی‌پذیری: اگر کاربر انیمیشن نمی‌خواهد، مستقیم مقدار نهایی
+            if (prefersReduced || target === 0) {
+                el.textContent = toFa(target) + suffix;
+                return;
+            }
+
+            const duration = 1400; // ms
+            const start = performance.now();
+            // easing: easeOutCubic → شروع تند، پایان نرم
+            const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+            function frame(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const current = Math.round(easeOut(t) * target);
+                el.textContent = toFa(current) + suffix;
+                if (t < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+
+        // با IntersectionObserver: انیمیشن وقتی عنصر وارد ویو شد (نه در لود صفحه)
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animate(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            els.forEach(el => io.observe(el));
+        } else {
+            // fallback مرورگرهای قدیمی
+            els.forEach(animate);
+        }
     })();
 </script>
 @endpush

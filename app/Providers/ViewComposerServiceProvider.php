@@ -67,21 +67,10 @@ class ViewComposerServiceProvider extends ServiceProvider
     private function computeHomeStats(): array
     {
         return [
-            ['value' => $this->formatStat(Organization::count()),  'label' => 'تیم فعال'],
-            ['value' => $this->formatStat(Event::count()),   'label' => 'رویداد برگزار شده'],
-            ['value' => $this->formatStat(Plan::count()),            'label' => 'ایده محوری'],
-            ['value' => $this->formatStat(User::count()), 'label' => 'اعضا'],
+            ['numeric' => Organization::count(), 'label' => 'تیم فعال'],
+            ['numeric' => Event::count(),        'label' => 'رویداد برگزار شده'],
+            ['numeric' => Plan::count(),         'label' => 'ایده محوری'],
+            ['numeric' => User::count(),         'label' => 'اعضا'],
         ];
-    }
-
-    private function formatStat(int $n): string
-    {
-        // ارقام فارسی + علامت +
-        $fa = strtr((string) $n, [
-            '0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴',
-            '5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹',
-        ]);
-
-        return $fa . '+';
     }
 }
