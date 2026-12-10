@@ -106,3 +106,10 @@
 .news-content iframe {
     max-width: 100%;
 }
+.news-content {
+    text-align: justify;
+    text-align-last: right;
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
