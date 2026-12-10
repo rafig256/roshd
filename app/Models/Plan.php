@@ -39,11 +39,13 @@ class Plan extends Model
 
     protected static function booted(): void
     {
-        static::created(function () {
+        static::saved(function () {
             Cache::forget('menu_badge_counts');
+            Cache::forget('home_stats');
         });
-        static::updated(function () {
+        static::deleted(function () {
             Cache::forget('menu_badge_counts');
+            Cache::forget('home_stats');
         });
     }
 

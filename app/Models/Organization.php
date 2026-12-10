@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Cache;
 
 class Organization extends Model
 {
@@ -51,6 +52,13 @@ class Organization extends Model
         'company_requested_at' => 'datetime',
         'company_approved_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('home_stats'));
+        static::deleted(fn () => Cache::forget('home_stats'));
+    }
+
 
     public function representative(): BelongsTo
     {

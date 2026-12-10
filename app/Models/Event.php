@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Cache;
 
 
 class Event extends Model
@@ -52,6 +53,12 @@ class Event extends Model
         'status' => EventStatus::class,
         'views_count' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('home_stats'));
+        static::deleted(fn () => Cache::forget('home_stats'));
+    }
 
     public function creator(): BelongsTo
     {
@@ -101,14 +108,14 @@ protected function displayStatus(): Attribute
     public function getJalaliDateAttribute()
     {
         if (!$this->starts_at) return null;
-        
+
         $date = \Morilog\Jalali\Jalalian::fromCarbon($this->starts_at);
         $formattedDate = $date->format('j F Y');
-        
+
         // تبدیل اعداد به فارسی
         $formattedDate = strtr($formattedDate, ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']);
         $time = strtr($this->starts_at->format('H:i'), ['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']);
-        
+
         return $formattedDate . ' - ساعت ' . $time;
     }
 
@@ -124,7 +131,7 @@ protected function displayStatus(): Attribute
     {
         // اگر ثبت‌نام نیاز نباشد، همیشه باز است
         if (!$this->registration_required) {
-            return true; 
+            return true;
         }
 
         // اگر نیاز به ثبت‌نام باشد، چک می‌کنیم که مهلت ثبت‌نام نگذشته باشد

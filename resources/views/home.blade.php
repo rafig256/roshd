@@ -76,15 +76,7 @@
 <section class="relative -mt-10 z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden shadow-xl shadow-slate-900/5 border border-slate-200">
-            @php
-                $stats = [
-                    ['value' => '۵۰+',    'label' => 'تیم فعال'],
-                    ['value' => '۱۲۰+',   'label' => 'رویداد برگزار شده'],
-                    ['value' => '۱۰۰۰+',  'label' => 'ایده محوری'],
-                    ['value' => '۳۰+',    'label' => 'سرمایه‌گذار و مربی'],
-                ];
-            @endphp
-            @foreach ($stats as $stat)
+            @foreach ($homeStats as $stat)
                 <div class="bg-white px-6 py-8 text-center">
                     <div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-l from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent">
                         {{ $stat['value'] }}
@@ -270,10 +262,10 @@
 
                             {{-- Banner --}}
                                 <a href="{{ route('public.events.show', $event->slug) }}" class="block relative aspect-[3/4] w-full overflow-hidden bg-slate-50 rounded-t-2xl">
-                                
+
                                 @if ($event->cover_image_path)
-                                    <img src="{{ route('file.event-cover', basename($event->cover_image_path)) }}" 
-                                        alt="{{ $event->title }}" 
+                                    <img src="{{ route('file.event-cover', basename($event->cover_image_path)) }}"
+                                        alt="{{ $event->title }}"
                                         loading="lazy"
                                         class="w-full h-full object-cover">
                                 @else
@@ -288,7 +280,7 @@
                                     <span class="w-1.5 h-1.5 rounded-full {{ $event->status->dotColor() }}"></span>
                                     {{ $event->status->label() }}
                                 </span>
-                                
+
                                 <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold text-white bg-black/40 backdrop-blur rounded-full">
                                     @if($event->location_type->value === 'physical') حضوری
                                     @elseif($event->location_type->value === 'online') آنلاین
@@ -301,8 +293,8 @@
                                 <h3 class="text-base font-bold leading-7 text-slate-900 line-clamp-2 min-h-[3.5rem] group-hover:text-indigo-600 transition-colors">
                                     <a href="{{ route('public.events.show', $event->slug) }}">{{ $event->title }}</a>
                                 </h3>
-                                
-                                <dl class="mt-4 space-y-3">                            
+
+                                <dl class="mt-4 space-y-3">
                                     @if ($event->starts_at)
                                         <div class="flex items-start gap-3">
                                             <span class="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
@@ -316,7 +308,7 @@
                                             </div>
                                         </div>
                                     @endif
-                                    
+
                                     @if ($event->speakers->isNotEmpty())
                                         <div class="flex items-start gap-3">
                                             <span class="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center">
@@ -333,7 +325,7 @@
                                             </div>
                                         </div>
                                     @endif
-                                    
+
                                     @if ($event->location_address)
                                         <div class="flex items-start gap-3">
                                             <span class="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center">
@@ -347,7 +339,7 @@
                                             </div>
                                         </div>
                                     @endif
-                                    
+
                                     @if ($event->capacity)
                                         <div class="flex items-start gap-3">
                                             <span class="mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -361,7 +353,7 @@
                                             </div>
                                         </div>
                                     @endif
-                                
+
                                     @if (!$event->starts_at)
                                         <p class="mt-3 px-3 py-2 text-xs text-amber-700 bg-amber-50 rounded-lg">زمان برگزاری به‌زودی اعلام می‌شود.</p>
                                     @endif
