@@ -39,6 +39,7 @@ class NewsController extends Controller
     {
         $validated = $request->validate([
             'title'            => 'required|string|max:255',
+            'slug'             => 'required|string|max:255',
             'categories'       => 'nullable|array',
             'categories.*'     => 'exists:news_categories,id',
             'excerpt'          => 'nullable|string',
@@ -48,7 +49,7 @@ class NewsController extends Controller
             'is_featured'      => 'boolean',
         ]);
 
-        $slug = Str::slug($validated['title']);
+        $slug = Str::slug($validated['slug']);
         // Ensure unique slug
         $originalSlug = $slug;
         $counter = 1;

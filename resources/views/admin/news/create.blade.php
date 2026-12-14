@@ -44,12 +44,20 @@
     <form method="POST" action="{{ route('admin.news.store') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
 
-        {{-- Title --}}
-        <div>
-            <label for="title" class="block mb-2 text-sm font-medium text-slate-700">عنوان خبر <span class="text-red-500">*</span></label>
-            <input type="text" id="title" name="title" value="{{ old('title') }}"
-                   class="w-full px-4 py-2.5 text-sm rounded-lg border bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none @error('title') border-red-400 @else border-slate-300 @enderror">
-            @error('title') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+{{-- Title & Slug --}}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label for="title" class="block mb-2 text-sm font-medium text-slate-700">عنوان خبر <span class="text-red-500">*</span></label>
+                <input type="text" id="title" name="title" value="{{ old('title') }}"
+                       class="w-full px-4 py-2.5 text-sm rounded-lg border bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none @error('title') border-red-400 @else border-slate-300 @enderror">
+                @error('title') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="slug" class="block mb-2 text-sm font-medium text-slate-700">اسلاگ</label>
+                <input type="text" id="slug" name="slug" value="{{ old('slug') }}"
+                       class="w-full px-4 py-2.5 text-sm rounded-lg border bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none @error('slug') border-red-400 @else border-slate-300 @enderror">
+                @error('slug') <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
         </div>
 
         {{-- Categories --}}
